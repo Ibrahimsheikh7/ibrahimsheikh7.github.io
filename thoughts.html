@@ -78,51 +78,33 @@
       </p>
     </article>
 
-    <article id="memory" data-title="Teaching is a memory problem" data-date="May 2026">
-      <h1>Teaching is a memory problem</h1>
-      <p class="dateline">May 2026</p>
+    <article id="vibench" data-title="ViBench" data-date="April 2026">
+      <h1>Vibes but Right</h1>
+      <p class="dateline">April 2026</p>
 
       <p>
-        I have tutored long enough to notice that the useful part is rarely the explanation.
-        Any competent explanation of the chain rule is a search away. What a tutor actually
-        provides is continuity: they remember that you mixed up these two ideas last week, and
-        they aim at that.
+        Most benchmarks miss what most users care about: can this model get the job done?
+        What do most users use AI for? Anthropic published a report, Learning Curve, which
+        outlined what people use AI for. The most prominent use case is coding and we are
+        seeing people who have never written a line of code build fully functioning apps.
       </p>
-      <p>
-        Most AI tutors do not have this. Every session opens cold. The model re-derives who you
-        are from a few messages of context and then throws it away. It is a very smart stranger,
-        every time, and a very smart stranger is worse than a mediocre teacher who knows you.
-      </p>
-      <p>
-        The same thing is true of coding agents. An agent that forgets your conventions,
-        your stack, and the three things you already told it not to do is not going to feel
-        capable no matter how good the underlying model gets. Capability without continuity
-        reads as carelessness.
-      </p>
-      <p>
-        Which is why I find memory more interesting than most people seem to. It is not a
-        storage problem. It is deciding what deserves to persist, and that is a judgment call
-        about the person, not the data.
-      </p>
-    </article>
-
-    <article id="piano" data-title="Relearning piano" data-date="March 2026">
-      <h1>Relearning piano</h1>
-      <p class="dateline">March 2026</p>
 
       <p>
-        I learned piano the wrong way first: by ear, one song at a time, no theory. It got me
-        playing quickly and then stalled me for years. I could reproduce pieces I had heard and
-        almost nothing else.
+        So we built ViBench
       </p>
       <p>
-        Going back and learning the structure underneath was slow and much less fun. It also
-        doubled what I could do within a few months. The pattern is familiar now. Shortcuts move
-        you fast in the direction you are already pointed and cost you every other direction.
+        ViBench is an open source benchmark and has two parts: zero to one and feature extension.
+        In Zero to One, we take a model's ability to take a PRD and build a fully functioning 
+        application. Then a testing agent (evaluator) comes in with a pre-defined set of tests
+        to see how well the model performs. In feature extension, the model wakes up in an
+        application that serves some purpose but is asked to build an extensive feature end to end. 
       </p>
+
       <p>
-        I think about that when tooling gets good enough to skip the understanding step.
-        The output looks the same either way, right up until you need to go somewhere new.
+        One interesting learning was how big models adapt to novel environments relative to smaller 
+        models. If we measure the difference between GPT and GPT-mini, GPT outperforms its Mini variant
+        across all benchmarks but the difference in feature extension is quite stark. Mini takes much
+        longer to settle down in a complex environment and often ends up re-doing a lot of tasks.
       </p>
     </article>
 
