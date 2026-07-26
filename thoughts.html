@@ -59,29 +59,22 @@
     -->
 
     <article id="benchmarks" data-title="What benchmarks miss" data-date="July 2026">
-      <h1>What benchmarks miss</h1>
-      <p class="dateline">July 2026</p>
+      <h1>The Hopeless Triangle</h1>
+      <p class="dateline">September 2025</p>
 
       <p>
-        Most coding benchmarks ask a model to complete a function. Real users ask for an app.
-        The gap between those two things is where almost all the interesting failure lives.
+        A new model released by a lab has a model card that outlines which benchmarks this model
+        outperforms previous models in. Some common benchmarks are SWE-bench, SWE-bench Pro, Terminal
+        Bench. One thing you'll notice is there's only ever one number: the model's score.
       </p>
       <p>
-        An agent can pass every unit test and still hand back something nobody can run. It picks
-        a stack the user did not want. It leaves the database unmigrated. It writes a login page
-        that works only if you already know the password. None of that shows up in pass rate.
+        At Replit, however, performance is one axis, albeit the most important axis but we must
+        look beyond just performance. Our users care about getting work done quickly for the least
+        amount of money as possible. We call this the hopeless triangle.
       </p>
       <p>
-        So we built the evaluation the other way around. Give the agent a request the way a person
-        would phrase it, let it work end to end, then judge the artifact from the user's side:
-        does it run, does it do the thing, would you keep it. Fuzzier to score, much harder to
-        game, and far more correlated with whether people come back.
-      </p>
-      <p>
-        The uncomfortable part is that this makes your benchmark a product decision. You are no
-        longer measuring capability in the abstract. You are encoding what you think good work
-        looks like, and you will be wrong about some of it. I think that is the right trade.
-        A number that tracks nothing real is worse than a rough number that tracks something.
+        If we throw Claude Opus at every problem, it could solve it. But we have to ask if our users
+        are willing to pay the cost for this.
       </p>
     </article>
 
