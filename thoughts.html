@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thoughts &middot; Ibrahim Sheikh</title>
+<meta name="description" content="Notes on agents, evaluation, and teaching.">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23262320'/><text x='50' y='50' font-family='Georgia,serif' font-size='54' fill='%23F4F0E8' text-anchor='middle' dominant-baseline='central'>is</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
+
+<script>
+  (function () {
+    var saved = localStorage.getItem('theme');
+    var dark = saved ? saved === 'dark'
+                     : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+  })();
+</script>
+</head>
+
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+      <a class="back" href="index.html">
+        <span aria-hidden="true">&#8592;</span> Ibrahim Sheikh
+      </a>
+
+      <div class="sidebar-head">
+        <h2>Thoughts</h2>
+        <button id="theme" class="theme" type="button" aria-label="Toggle dark mode">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Built from the articles below. Do not edit by hand. -->
+      <nav class="toc" id="toc" aria-label="Posts"></nav>
+    </div>
+  </aside>
+
+  <main class="reader" id="reader">
+
+    <!--
+      To add a thought: copy one <article> block, give it a new id,
+      set data-title and data-date, and write. The sidebar updates itself.
+      Newest first.
+    -->
+
+    <article id="benchmarks" data-title="What benchmarks miss" data-date="July 2026">
+      <h1>What benchmarks miss</h1>
+      <p class="dateline">July 2026</p>
+
+      <p>
+        Most coding benchmarks ask a model to complete a function. Real users ask for an app.
+        The gap between those two things is where almost all the interesting failure lives.
+      </p>
+      <p>
+        An agent can pass every unit test and still hand back something nobody can run. It picks
+        a stack the user did not want. It leaves the database unmigrated. It writes a login page
+        that works only if you already know the password. None of that shows up in pass rate.
+      </p>
+      <p>
+        So we built the evaluation the other way around. Give the agent a request the way a person
+        would phrase it, let it work end to end, then judge the artifact from the user's side:
+        does it run, does it do the thing, would you keep it. Fuzzier to score, much harder to
+        game, and far more correlated with whether people come back.
+      </p>
+      <p>
+        The uncomfortable part is that this makes your benchmark a product decision. You are no
+        longer measuring capability in the abstract. You are encoding what you think good work
+        looks like, and you will be wrong about some of it. I think that is the right trade.
+        A number that tracks nothing real is worse than a rough number that tracks something.
+      </p>
+    </article>
+
+    <article id="memory" data-title="Teaching is a memory problem" data-date="May 2026">
+      <h1>Teaching is a memory problem</h1>
+      <p class="dateline">May 2026</p>
+
+      <p>
+        I have tutored long enough to notice that the useful part is rarely the explanation.
+        Any competent explanation of the chain rule is a search away. What a tutor actually
+        provides is continuity: they remember that you mixed up these two ideas last week, and
+        they aim at that.
+      </p>
+      <p>
+        Most AI tutors do not have this. Every session opens cold. The model re-derives who you
+        are from a few messages of context and then throws it away. It is a very smart stranger,
+        every time, and a very smart stranger is worse than a mediocre teacher who knows you.
+      </p>
+      <p>
+        The same thing is true of coding agents. An agent that forgets your conventions,
+        your stack, and the three things you already told it not to do is not going to feel
+        capable no matter how good the underlying model gets. Capability without continuity
+        reads as carelessness.
+      </p>
+      <p>
+        Which is why I find memory more interesting than most people seem to. It is not a
+        storage problem. It is deciding what deserves to persist, and that is a judgment call
+        about the person, not the data.
+      </p>
+    </article>
+
+    <article id="piano" data-title="Relearning piano" data-date="March 2026">
+      <h1>Relearning piano</h1>
+      <p class="dateline">March 2026</p>
+
+      <p>
+        I learned piano the wrong way first: by ear, one song at a time, no theory. It got me
+        playing quickly and then stalled me for years. I could reproduce pieces I had heard and
+        almost nothing else.
+      </p>
+      <p>
+        Going back and learning the structure underneath was slow and much less fun. It also
+        doubled what I could do within a few months. The pattern is familiar now. Shortcuts move
+        you fast in the direction you are already pointed and cost you every other direction.
+      </p>
+      <p>
+        I think about that when tooling gets good enough to skip the understanding step.
+        The output looks the same either way, right up until you need to go somewhere new.
+      </p>
+    </article>
+
+  </main>
+
+</div>
+
+<script src="thoughts.js"></script>
+</body>
+</html>

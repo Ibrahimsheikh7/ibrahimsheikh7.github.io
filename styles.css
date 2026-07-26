@@ -1,0 +1,482 @@
+/* ---------------------------------------------------------------
+   Ibrahim Sheikh, personal site
+   Warm paper light mode, warm dark mode. One column, no framework.
+   --------------------------------------------------------------- */
+
+:root {
+  --bg:        #F4F0E8;
+  --bg-sunk:   #EBE5D9;
+  --text:      #262320;
+  --text-soft: #6E675C;
+  --line:      #DED7C9;
+  --accent:    #8C5A3C;
+  --grain:     0.05;
+
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --mono:  ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  --measure: 34rem;
+}
+
+[data-theme="dark"] {
+  --bg:        #14130F;
+  --bg-sunk:   #1B1915;
+  --text:      #E8E2D5;
+  --text-soft: #8B8377;
+  --line:      #2B2822;
+  --accent:    #C79A72;
+  --grain:     0.045;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 380;
+  line-height: 1.72;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Faint paper grain. Sits above the background, below everything else. */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--grain);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem 5rem;
+}
+
+/* --- links ---------------------------------------------------- */
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: color-mix(in srgb, var(--text-soft) 45%, transparent);
+  transition: color 0.18s ease, text-decoration-color 0.18s ease;
+}
+
+a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+/* --- top bar -------------------------------------------------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 3.25rem;
+}
+
+.theme {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.4s ease;
+}
+
+.theme:hover {
+  color: var(--text);
+  border-color: var(--text-soft);
+}
+
+[data-theme="dark"] .theme svg { transform: rotate(180deg); }
+.theme svg { transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+
+/* --- masthead ------------------------------------------------- */
+
+h1 {
+  margin: 0 0 1.1rem;
+  font-size: clamp(2.1rem, 6vw, 2.7rem);
+  font-weight: 400;
+  letter-spacing: -0.022em;
+  line-height: 1.1;
+}
+
+.lede {
+  margin: 0 0 1.5rem;
+  font-size: 1.06rem;
+  color: var(--text);
+}
+
+.links {
+  display: flex;
+  gap: 1.25rem;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.links a { text-decoration-color: transparent; }
+.links a:hover { text-decoration-color: var(--accent); }
+
+/* --- sections ------------------------------------------------- */
+
+main { margin-top: 3.75rem; }
+
+section { margin-bottom: 3.5rem; }
+
+h2 {
+  margin: 0 0 1.75rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+h3 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+
+/* --- entries -------------------------------------------------- */
+
+.entries, .list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry { margin-bottom: 2.5rem; }
+.entry:last-child { margin-bottom: 0; }
+
+.entry-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.entry p, .list p {
+  margin: 0.4rem 0 0;
+}
+
+.role {
+  font-style: italic;
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
+
+.role em { font-style: normal; }
+.sep { opacity: 0.5; padding: 0 0.15rem; }
+
+.meta {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+.meta-line {
+  font-size: 0.92rem;
+  color: var(--text-soft);
+}
+
+/* --- lists ---------------------------------------------------- */
+
+.list > li { margin-bottom: 2rem; }
+.list > li:last-child { margin-bottom: 0; }
+
+.list > li > a {
+  font-size: 1.02rem;
+  font-weight: 500;
+}
+
+.list .meta { margin-left: 0.6rem; }
+
+.papers cite { font-style: italic; }
+
+.compact > li { margin-bottom: 1.1rem; }
+
+.asides {
+  margin: 2rem 0 0;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+/* --- footer --------------------------------------------------- */
+
+footer {
+  margin-top: 4.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+footer p { margin: 0 0 0.35rem; }
+
+/* --- entrance ------------------------------------------------- */
+
+.intro, main > section, footer {
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.intro            { animation-delay: 0.02s; }
+main > section:nth-child(1) { animation-delay: 0.10s; }
+main > section:nth-child(2) { animation-delay: 0.16s; }
+main > section:nth-child(3) { animation-delay: 0.20s; }
+main > section:nth-child(4) { animation-delay: 0.24s; }
+footer            { animation-delay: 0.28s; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* --- small screens -------------------------------------------- */
+
+@media (max-width: 480px) {
+  body { font-size: 16px; }
+  .wrap { padding: 2.5rem 1.25rem 4rem; }
+
+  .entry-head {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+}
+
+/* ===============================================================
+   Thoughts page
+   =============================================================== */
+
+.layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 14rem minmax(0, var(--measure));
+  gap: 4.5rem;
+  justify-content: center;
+  max-width: 58rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem 6rem;
+}
+
+/* --- sidebar -------------------------------------------------- */
+
+.sidebar-inner {
+  position: sticky;
+  top: 3.5rem;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 2.5rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  color: var(--text-soft);
+  text-decoration-color: transparent;
+}
+
+.back:hover { color: var(--accent); }
+
+.sidebar-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.sidebar-head h2 {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.sidebar-head .theme { flex: none; align-self: center; }
+
+.toc {
+  display: flex;
+  flex-direction: column;
+}
+
+.toc-item {
+  display: block;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--text-soft);
+  transition: color 0.18s ease;
+}
+
+.toc-item:last-child { border-bottom: none; }
+
+.toc-title {
+  display: block;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.toc-date {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.68rem;
+  opacity: 0.75;
+}
+
+.toc-item:hover { color: var(--text); }
+
+.toc-item.current {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.toc-item.current .toc-title { position: relative; }
+
+.toc-item.current .toc-title::before {
+  content: "";
+  position: absolute;
+  left: -0.85rem;
+  top: 0.62em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* --- reader --------------------------------------------------- */
+
+.reader { scroll-margin-top: 2rem; }
+
+.reader article[hidden] { display: none; }
+
+.reader h1 {
+  margin-bottom: 0.3rem;
+  font-size: clamp(1.7rem, 4.5vw, 2.1rem);
+  line-height: 1.18;
+}
+
+.dateline {
+  margin: 0 0 2.25rem;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.reader p {
+  margin: 0 0 1.35rem;
+  font-size: 1.06rem;
+  line-height: 1.78;
+}
+
+.reader p:last-child { margin-bottom: 0; }
+
+/* Opening line gets a little editorial weight. */
+.reader .dateline + p::first-line {
+  font-size: 1.1rem;
+  letter-spacing: 0.005em;
+}
+
+.reader blockquote {
+  margin: 2rem 0;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--line);
+  font-style: italic;
+  color: var(--text-soft);
+}
+
+.reader h2 {
+  margin: 2.75rem 0 1rem;
+  padding: 0;
+  border: none;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--text);
+}
+
+.reader code {
+  font-family: var(--mono);
+  font-size: 0.86em;
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+  background: var(--bg-sunk);
+}
+
+.reader .enter {
+  animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* --- stacked on narrow screens -------------------------------- */
+
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.75rem;
+    max-width: var(--measure);
+    padding: 2.5rem 1.25rem 4rem;
+  }
+
+  .sidebar-inner { position: static; }
+
+  .back { margin-bottom: 1.75rem; }
+
+  .toc { max-height: 40vh; overflow-y: auto; }
+
+  .toc-item.current .toc-title::before { display: none; }
+
+  .toc-item.current { border-left: 2px solid var(--accent); padding-left: 0.75rem; }
+}
+
+/* --- print ---------------------------------------------------- */
+
+@media print {
+  .grain, .topbar { display: none; }
+  body { background: #fff; color: #000; }
+  a { text-decoration: none; }
+}
